@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <!--
+    ========================================================================
+    HEAD SECTION
+    Contains metadata, responsive viewport setup, and stylesheet links.
+    ========================================================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPulse | RGIPT Sustainable Tech & Green Computing Initiative</title>
+    <meta name="description" content="EcoPulse is an interactive clean energy and green computing portal created for the RGIPT Web Development Lab. Demonstrating semantic HTML5, modern CSS3, and interactive JavaScript.">
+    <meta name="author" content="First Year B.Tech CSE Student">
+
+    <!-- External CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Favicon (SVG Data URI) -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+</head>
+<body>
+    <!--
+    ========================================================================
+    ACCESSIBILITY: SKIP NAVIGATION LINK
+    Allows keyboard and screen-reader users to jump directly to main content.
+    ========================================================================
+    -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!--
+    ========================================================================
+    TOP HEADER
+    Semantic Tag: <header>
+    Contains branding, institution title, live theme switch, and quick stats.
+    ========================================================================
+    -->
+    <header class="site-header">
+        <div class="header-inner container">
+            <div class="brand-group">
+                <img src="assets/images/logo.svg" alt="EcoPulse RGIPT Logo" class="site-logo">
+                <div class="brand-text">
+                    <h1>EcoPulse</h1>
+                    <p class="tagline">Smart Energy &amp; Sustainable Computing Hub &bull; RGIPT</p>
+                    <small>First-Year B.Tech CSE Web Development Lab Initiative</small>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <!-- Live Semester Target Progress -->
+                <div class="header-status-card" title="Current Campus Clean Power Goal Status">
+                    <span class="status-label">Campus Solar Goal:</span>
+                    <meter min="0" max="100" low="30" high="70" optimum="85" value="82">82%</meter>
+                    <strong>82% Active</strong>
+                </div>
+
+                <!-- Theme Toggle Button (Dark / Light Mode) -->
+                <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle dark and light theme" title="Switch Theme">
+                    <span id="themeIcon" aria-hidden="true">&#9790;</span>
+                    <span id="themeText">Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!--
+    ========================================================================
+    NAVIGATION BAR
+    Semantic Tag: <nav>
+    Includes 7 in-page navigation anchors, 1 external resource link, and mobile toggle.
+    ========================================================================
+    -->
+    <nav class="main-navigation" aria-label="Primary Website Navigation">
+        <div class="nav-container container">
+            <button class="nav-mobile-toggle" id="mobileNavToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#technologies" class="nav-link">Clean Tech</a></li>
+                <li><a href="#benchmarks" class="nav-link">Energy Benchmarks</a></li>
+                <li><a href="#calculator" class="nav-link">Eco Calculator</a></li>
+                <li><a href="#gallery" class="nav-link">Media &amp; Campus</a></li>
+                <li><a href="#faq" class="nav-link">Knowledge Base</a></li>
+                <li><a href="#register" class="nav-link">Project Portal</a></li>
+                <!-- External resource link opening in a new tab -->
+                <li>
+                    <a href="https://www.rgipt.ac.in" target="_blank" rel="noopener noreferrer" class="nav-link external-link" title="Visit RGIPT Official Website">
+                        RGIPT Portal &UpperRightArrow;
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!--
+    ========================================================================
+    MAIN CONTENT CONTAINER
+    Semantic Tag: <main>
+    Contains the central thematic sections of the website.
+    ========================================================================
+    -->
+    <main id="main-content" class="container">
+
+        <!--
+        ====================================================================
+        SECTION 1: HERO & MISSION OVERVIEW
+        ====================================================================
+        -->
+        <section id="home" class="section-card hero-section">
+            <div class="hero-content">
+                <span class="badge badge-accent">Innovating for a Greener Tomorrow</span>
+                <h2>Clean Energy Engineering &amp; Sustainable Software Systems</h2>
+                
+                <p>
+                    Welcome to <strong>EcoPulse</strong>, a dedicated digital platform developed for the 
+                    <em>Rajiv Gandhi Institute of Petroleum Technology (RGIPT)</em> community. As future 
+                    engineers and computer scientists, our mission is to fuse <strong>renewable energy technologies</strong> 
+                    with <strong>algorithmic energy efficiency</strong> (Green Computing) to power the smart campuses of tomorrow.
+                </p>
+
+                <!-- Key Concept Formatting Demonstration -->
+                <p>
+                    Sustainable engineering is <mark>not just a future option</mark>; it is an immediate priority. 
+                    From solar photovoltaic arrays to carbon-aware server scheduling, tiny efficiency gains accumulate 
+                    exponentially over time.
+                </p>
+
+                <blockquote>
+                    &ldquo;The clean energy transition is the biggest technological, economic, and intellectual 
+                    opportunity of our generation.&rdquo;
+                    <cite>&mdash; International Renewable Energy Agency (IRENA)</cite>
+                </blockquote>
+
+                <!-- Academic Metadata Demonstration -->
+                <div class="hero-meta-grid">
+                    <div class="meta-item">
+                        <small>Initiative Launch Date:</small>
+                        <time datetime="2026-10-15">October 15, 2026</time>
+                    </div>
+                    <div class="meta-item">
+                        <small>Academic Session:</small>
+                        <span>2026&ndash;2027 Odd Semester</span>
+                    </div>
+                    <div class="meta-item">
+                        <small>Campus Energy Audit Progress:</small>
+                        <progress id="campusProgress" value="78" max="100">78%</progress>
+                        <span>78% Audited</span>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <!-- Description List (<dl>, <dt>, <dd>) -->
+                <h3>Core Pillars of the Initiative</h3>
+                <dl class="pillars-description-list">
+                    <dt>1. Photovoltaic Microgrids</dt>
+                    <dd>Decentralized solar power arrays equipped with smart lithium-iron-phosphate battery storage (BESS) for reliable, zero-emission electricity.</dd>
+
+                    <dt>2. Green Computing &amp; Low-Carbon Code</dt>
+                    <dd>Software engineering principles aimed at reducing CPU cycles, optimizing database query memory, and scheduling heavy machine-learning jobs during peak solar hours.</dd>
+
+                    <dt>3. IoT Campus Telemetry</dt>
+                    <dd>Internet of Things sensor clusters deployed across RGIPT hostels and laboratories to monitor power consumption and eliminate phantom loads.</dd>
+                </dl>
+            </div>
+        </section>
+
+        <!--
+        ====================================================================
+        SECTION 2: CLEAN TECH & GREEN COMPUTING CARDS (WITH LIVE SEARCH & FILTER)
+        ====================================================================
+        -->
+        <section id="technologies" class="section-card">
+            <div class="section-heading-group">
+                <h2>Clean Technologies &amp; Green IT Modules</h2>
+                <p class="section-subtitle">
+                    Explore key renewable energy technologies and computer science paradigms designed to minimize carbon intensity.
+                </p>
+            </div>
+
+            <!-- JavaScript-Powered Dynamic Search and Filter Bar -->
+            <div class="filter-controls-wrapper">
+                <div class="search-box">
+                    <label for="techSearchInput" class="visually-hidden">Search technologies:</label>
+                    <input type="text" id="techSearchInput" placeholder="&#128269; Search by keyword (e.g. 'solar', 'code', 'wind', 'battery')..." autocomplete="off">
+                </div>
+
+                <div class="filter-pills" role="toolbar" aria-label="Filter modules by category">
+                    <button type="button" class="filter-btn active" data-category="all">All Modules</button>
+                    <button type="button" class="filter-btn" data-category="solar">Solar Energy</button>
+                    <button type="button" class="filter-btn" data-category="wind">Wind Systems</button>
+                    <button type="button" class="filter-btn" data-category="software">Green IT &amp; Code</button>
+                    <button type="button" class="filter-btn" data-category="storage">Storage &amp; Grid</button>
+                </div>
+            </div>
+
+            <!-- Card Grid: Articles representing independent technologies -->
+            <div class="cards-grid" id="techCardsContainer">
+                
+                <!-- Card 1: Solar Photovoltaics -->
+                <article class="tech-card" data-category="solar" data-keywords="solar photovoltaic monocrystalline pv cells inverter clean energy">
+                    <div class="card-media">
+                        <img src="assets/images/solar-microgrid.svg" alt="Monocrystalline Solar PV array connected to campus inverter" class="card-image" loading="lazy">
+                        <span class="category-badge">Solar Tech</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Monocrystalline Solar Microgrids</h3>
+                        <p>
+                            High-efficiency silicon monocrystalline panels deliver average cell efficiency exceeding 
+                            <strong>22.5%</strong>. Paired with maximum power point tracking (MPPT) inverters, they maximize energy capture even in diffused sunlight.
+                        </p>
+                        <p class="formula-box">
+                            Standard Power Formula: <code>P<sub>out</sub> = A &times; G &times; &eta;</code>
+                        </p>
+                        <details class="tech-details">
+                            <summary>View Technical Specifications</summary>
+                            <p><strong>Nominal Voltage:</strong> 48V DC bus</p>
+                            <p><strong>Degradation Rate:</strong> &lt; 0.5% per annum</p>
+                            <p><strong>RGIPT Roof Potential:</strong> Estimated 350 kWp installed capacity</p>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Card 2: Green Computing -->
+                <article class="tech-card" data-category="software" data-keywords="green computing software algorithm power server efficiency python c++ carbon">
+                    <div class="card-media">
+                        <img src="assets/images/green-computing.svg" alt="Green computing terminal showing carbon-optimized server algorithms" class="card-image" loading="lazy">
+                        <span class="category-badge">Green IT</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Algorithmic Energy Optimization</h3>
+                        <p>
+                            Writing computationally optimal code directly cuts data center thermal loads. Selecting an 
+                            <code>O(n log n)</code> sorting algorithm over <code>O(n<sup>2</sup>)</code> slashes energy expenditure on server clusters by up to <strong>94%</strong>.
+                        </p>
+                        <p class="code-snippet-box">
+                            Terminal command: <kbd>python optimize_power.py --eco-mode</kbd>
+                        </p>
+                        <details class="tech-details">
+                            <summary>View Developer Guidelines</summary>
+                            <p><strong>PUE Target:</strong> Power Usage Effectiveness &lt; 1.15</p>
+                            <p><strong>Carbon-Aware Cron:</strong> Schedule heavy batch analytics when renewable generation is peak.</p>
+                            <p><strong>Memory Footprint:</strong> Efficient garbage collection minimizes RAM DRAM power draw.</p>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Card 3: Smart Wind Systems -->
+                <article class="tech-card" data-category="wind" data-keywords="wind turbine aerofoil telemetry kinetic betz limit sensors">
+                    <div class="card-media">
+                        <img src="assets/images/wind-turbine.svg" alt="Aerodynamic wind turbine with smart telemetry sensors" class="card-image" loading="lazy">
+                        <span class="category-badge">Wind Systems</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Aerodynamic Wind Turbines</h3>
+                        <p>
+                            Converting kinetic wind energy into clean electricity using modern pitch-controlled rotor blades. 
+                            Operating close to the theoretical Betz limit (<strong>59.3%</strong> max theoretical aerodynamic conversion).
+                        </p>
+                        <p class="formula-box">
+                            Wind Kinetic Flux: <code>P = &frac12; &rho; A v<sup>3</sup></code>
+                        </p>
+                        <details class="tech-details">
+                            <summary>View Aerodynamic Details</summary>
+                            <p><strong>Cut-in Speed:</strong> 3.0 m/s</p>
+                            <p><strong>Rated Velocity:</strong> 11.5 m/s</p>
+                            <p><strong>IoT Diagnostics:</strong> Real-time vibration sensors prevent mechanical gearbox fatigue.</p>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Card 4: Battery Storage & Smart Grids -->
+                <article class="tech-card" data-category="storage" data-keywords="battery storage microgrid ess lithium bms grid resilience">
+                    <div class="card-media">
+                        <img src="assets/images/campus-sustainability.svg" alt="Campus smart microgrid energy storage and distribution layout" class="card-image" loading="lazy">
+                        <span class="category-badge">Grid &amp; Storage</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>BESS &amp; Smart Campus Microgrids</h3>
+                        <p>
+                            Battery Energy Storage Systems (BESS) stabilize intermittent solar output. Bidirectional inverters 
+                            enable seamless islanding during main utility grid brownouts.
+                        </p>
+                        <p class="formula-box">
+                            Round-trip Efficiency: <code>&eta;<sub>BESS</sub> &gt; 88%</code>
+                        </p>
+                        <details class="tech-details">
+                            <summary>View Grid Management Specs</summary>
+                            <p><strong>Chemistry:</strong> Lithium Iron Phosphate (LiFePO<sub>4</sub>)</p>
+                            <p><strong>Cycle Life:</strong> 6,000+ deep cycles at 80% DoD</p>
+                            <p><strong>Campus Application:</strong> Uninterrupted power for high-performance computing labs.</p>
+                        </details>
+                    </div>
+                </article>
+
+            </div>
+            <p id="noResultsMsg" class="no-results-msg" style="display: none;">
+                No matching technologies found. Try searching for "solar", "wind", or "computing".
+            </p>
+        </section>
+
+        <!--
+        ====================================================================
+        SECTION 3: ENERGY BENCHMARK COMPARATIVE TABLE & INSIGHTS ASIDE
+        ====================================================================
+        -->
+        <section id="benchmarks" class="section-card">
+            <div class="section-heading-group">
+                <h2>Renewable Energy Benchmarks &amp; Lifecycle Metrics</h2>
+                <p class="section-subtitle">
+                    A structured comparative analysis of clean energy sources evaluated against traditional fossil fuels.
+                </p>
+            </div>
+
+            <!-- Structured Table (<table>, <thead>, <tbody>, <tfoot>) -->
+            <div class="table-responsive-wrapper">
+                <table class="benchmark-table">
+                    <caption>Key Comparative Performance Metrics of Power Generation Sources (2026 Assessment)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Generation Source</th>
+                            <th scope="col">Levelized Cost (LCOE &dollar;/MWh)</th>
+                            <th scope="col">Average Efficiency (%)</th>
+                            <th scope="col">Lifecycle CO<sub>2</sub> (g/kWh)</th>
+                            <th scope="col">Campus Viability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Solar Photovoltaic (Rooftop)</strong></td>
+                            <td>&dollar;36 &ndash; &dollar;44</td>
+                            <td>21.5%</td>
+                            <td>41 g</td>
+                            <td><span class="status-pill status-high">High Priority</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Onshore Wind Turbine</strong></td>
+                            <td>&dollar;30 &ndash; &dollar;39</td>
+                            <td>42.0%</td>
+                            <td>11 g</td>
+                            <td><span class="status-pill status-med">Medium (Open Fields)</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Green Hydrogen Fuel Cell</strong></td>
+                            <td>&dollar;65 &ndash; &dollar;90</td>
+                            <td>55.0%</td>
+                            <td>24 g</td>
+                            <td><span class="status-pill status-research">Research Prototype</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Biomass Cogeneration</strong></td>
+                            <td>&dollar;50 &ndash; &dollar;68</td>
+                            <td>32.0%</td>
+                            <td>78 g</td>
+                            <td><span class="status-pill status-med">Moderate Viability</span></td>
+                        </tr>
+                        <tr>
+                            <td><del>Conventional Coal Grid</del></td>
+                            <td>&dollar;75 &ndash; &dollar;110</td>
+                            <td>33.0%</td>
+                            <td><ins>820 g (Severe)</ins></td>
+                            <td><span class="status-pill status-low">Phasing Out</span></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="row">Target Benchmark</th>
+                            <td>&lt; &dollar;40 / MWh</td>
+                            <td>&gt; 25% Average</td>
+                            <td>&lt; 50 g CO<sub>2</sub>/kWh</td>
+                            <td>Net Zero Campus 2030</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <!-- Semantic Aside: Technical Note & Best Practices -->
+            <aside class="academic-aside card">
+                <h3>Engineering Note &bull; Carbon Factor Calculation</h3>
+                <p>
+                    <strong>Formula for Annual Carbon Avoidance:</strong><br>
+                    <code>CO<sub>2</sub> Avoided (kg) = Annual Generation (kWh) &times; Grid Emission Factor (0.82 kg/kWh)</code>
+                </p>
+                <p>
+                    By transitioning the RGIPT computer science servers and lecture halls to rooftop solar, an estimated 
+                    <strong>184 metric tons of carbon emissions</strong> can be offset annually.
+                </p>
+            </aside>
+        </section>
+
+        <!--
+        ====================================================================
+        SECTION 4: INTERACTIVE GREEN ENERGY & CARBON CALCULATOR
+        ====================================================================
+        -->
+        <section id="calculator" class="section-card calculator-section">
+            <div class="section-heading-group">
+                <h2>Interactive Campus Carbon &amp; Savings Calculator</h2>
+                <p class="section-subtitle">
+                    Estimate annual financial savings and carbon footprint reduction by adjusting consumption and solar adoption parameters.
+                </p>
+            </div>
+
+            <div class="calculator-grid">
+                <!-- Calculator Controls -->
+                <div class="calc-inputs-pane">
+                    <div class="calc-control-group">
+                        <label for="monthlyKwhInput">
+                            Monthly Energy Consumption: <strong id="monthlyKwhDisplay">12,500 kWh</strong>
+                        </label>
+                        <input type="range" id="monthlyKwhInput" min="2000" max="50000" step="500" value="12500">
+                        <small class="help-text">Slide to approximate department or hostel monthly consumption.</small>
+                    </div>
+
+                    <div class="calc-control-group">
+                        <label for="solarShareInput">
+                            Renewable Adoption Percentage: <strong id="solarShareDisplay">65%</strong>
+                        </label>
+                        <input type="range" id="solarShareInput" min="10" max="100" step="5" value="65">
+                        <small class="help-text">Target share generated from campus solar arrays.</small>
+                    </div>
+
+                    <div class="calc-control-group">
+                        <label for="gridTariffInput">
+                            Utility Grid Tariff Rate (&dollar;/kWh or &#8377; equivalent):
+                        </label>
+                        <select id="gridTariffInput">
+                            <option value="8.50" selected>Commercial Educational Rate (&sim;&#8377;8.50 / kWh)</option>
+                            <option value="6.50">Subsidized Institutional Rate (&sim;&#8377;6.50 / kWh)</option>
+                            <option value="10.20">Peak Demand Rate (&sim;&#8377;10.20 / kWh)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="recalcBtn" class="primary-btn">
+                        Recalculate Projections
+                    </button>
+                </div>
+
+                <!-- Calculator Results Display Card -->
+                <div class="calc-results-pane">
+                    <h3>Projected Annual Environmental &amp; Economic Impact</h3>
+                    
+                    <div class="results-stat-box">
+                        <span class="stat-number" id="annualCo2Saved">79.95</span>
+                        <span class="stat-unit">Metric Tons of CO<sub>2</sub> Avoided / Year</span>
+                    </div>
+
+                    <div class="results-stat-box">
+                        <span class="stat-number" id="annualCostSaved">&#8377;8,28,750</span>
+                        <span class="stat-unit">Estimated Annual Utility Cost Savings</span>
+                    </div>
+
+                    <div class="results-stat-box">
+                        <span class="stat-number" id="treesEquivalent">3,634</span>
+                        <span class="stat-unit">Equivalent Seedling Trees Absorbing Carbon for 10 Years</span>
+                    </div>
+
+                    <!-- Live Dynamic Visual Meter -->
+                    <div class="calc-meter-group">
+                        <label for="calcEcoScore">Campus Sustainability Index Score:</label>
+                        <progress id="calcEcoScore" value="84" max="100">84%</progress>
+                        <span id="scoreText" class="score-label">Rating: High Performance (84 / 100)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--
+        ====================================================================
+        SECTION 5: MEDIA SHOWCASE (IMAGES, AUDIO, VIDEO & IFRAME)
+        ====================================================================
+        -->
+        <section id="gallery" class="section-card">
+            <div class="section-heading-group">
+                <h2>Campus Sustainability Media &amp; Audio-Visual Gallery</h2>
+                <p class="section-subtitle">
+                    Demonstration of multimedia elements including responsive images, local HTML5 audio, video streaming, and embedded frames.
+                </p>
+            </div>
+
+            <!-- Image Gallery with Figures and Captions -->
+            <div class="media-gallery-grid">
+                <figure class="media-item">
+                    <img src="assets/images/solar-microgrid.svg" alt="Engineered solar photovoltaic array with integrated microgrid inverter system" class="responsive-image" loading="lazy">
+                    <figcaption>
+                        <strong>Figure 1:</strong> Monocrystalline Rooftop Solar Array &amp; Microgrid Interconnection.
+                    </figcaption>
+                </figure>
+
+                <figure class="media-item">
+                    <img src="assets/images/green-computing.svg" alt="Green computing console executing low-carbon software algorithms" class="responsive-image" loading="lazy">
+                    <figcaption>
+                        <strong>Figure 2:</strong> Algorithmic CPU Energy Throttling &amp; Carbon Aware Scheduling.
+                    </figcaption>
+                </figure>
+
+                <figure class="media-item">
+                    <img src="assets/images/campus-sustainability.svg" alt="Architectural diagram of RGIPT sustainable smart campus featuring solar rooftops and EV charging hubs" class="responsive-image" loading="lazy">
+                    <figcaption>
+                        <strong>Figure 3:</strong> RGIPT Smart Green Campus Master Plan &amp; Sensor Telemetry.
+                    </figcaption>
+                </figure>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Audio and Video Multimedia Blocks -->
+            <div class="av-multimedia-grid">
+                <!-- HTML5 Audio Demonstration -->
+                <div class="av-block card">
+                    <h3>Academic Audio Briefing</h3>
+                    <p>Listen to a synthesized introductory chime and acoustic telemetry tone:</p>
+                    <audio controls class="full-width-media">
+                        <source src="assets/audio/campus_energy_intro.wav" type="audio/wav">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <small>Audio format: 16-bit PCM WAV (440Hz / 554Hz harmonic chime)</small>
+                </div>
+
+                <!-- HTML5 Video Demonstration -->
+                <div class="av-block card">
+                    <h3>Clean Energy Lab Video Preview</h3>
+                    <p>Sample educational preview footage demonstrating motion telemetry:</p>
+                    <video controls width="100%" class="full-width-media">
+                        <source src="assets/video/clean_energy_overview.mp4" type="video/mp4">
+                        Your browser does not support the video element.
+                    </video>
+                    <small>Video format: H.264 / MP4 Container</small>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Embedded Content Demonstration (<iframe>) -->
+            <div class="iframe-container-block">
+                <h3>Embedded Energy Standards Reference Portal</h3>
+                <p>
+                    The <code>&lt;iframe&gt;</code> element below demonstrates embedded external documentation compliant with web standards:
+                </p>
+                <div class="responsive-iframe-box">
+                    <iframe 
+                        src="https://www.wikipedia.org" 
+                        title="Wikipedia Renewable Energy Reference Portal"
+                        width="100%" 
+                        height="320" 
+                        loading="lazy"
+                        sandbox="allow-scripts allow-same-origin">
+                    </iframe>
+                </div>
+                <small>Notice: Some external hosts restrict cross-origin framing via X-Frame-Options headers.</small>
+            </div>
+        </section>
+
+        <!--
+        ====================================================================
+        SECTION 6: FREQUENTLY ASKED QUESTIONS & KNOWLEDGE BASE
+        Demonstrates HTML5 <details>, <summary>, and structured lists.
+        ====================================================================
+        -->
+        <section id="faq" class="section-card">
+            <div class="section-heading-group">
+                <h2>Knowledge Base &amp; Project FAQ</h2>
+                <p class="section-subtitle">
+                    Expandable answers addressing key principles of semantic HTML, green software, and campus initiatives.
+                </p>
+            </div>
+
+            <div class="faq-accordion">
+                <details class="faq-item" open>
+                    <summary>What is Green Computing and why does it matter to CSE students?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            <strong>Green Computing</strong> is the environmentally responsible design, manufacturing, use, 
+                            and disposal of computers, servers, and software systems. For CSE undergraduates, this involves:
+                        </p>
+                        <ul>
+                            <li>Writing algorithms with minimal space and time complexity.</li>
+                            <li>Eliminating inefficient polling loops in favor of asynchronous reactive event listeners.</li>
+                            <li>Minimizing data serialization overhead and reducing unneeded network round-trips.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How does Semantic HTML improve web accessibility and SEO?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Semantic tags such as <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, 
+                            <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code> clearly convey 
+                            the exact purpose of content to screen readers, search engines, and browser accessibility trees.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What steps are required to conduct a campus energy audit?</summary>
+                    <div class="faq-answer">
+                        <ol>
+                            <li>Gather baseline electricity billing statements for preceding 12 months.</li>
+                            <li>Deploy non-invasive IoT current transformers (CT sensors) across distribution boards.</li>
+                            <li>Calculate building thermal envelopes and HVAC load curves.</li>
+                            <li>Generate automated recommendations for rooftop solar integration and equipment timers.</li>
+                        </ol>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!--
+        ====================================================================
+        SECTION 7: STUDENT INNOVATION REGISTRATION & FEEDBACK FORM
+        Demonstrates all HTML form input types with accessible labels.
+        ====================================================================
+        -->
+        <section id="register" class="section-card form-section">
+            <div class="section-heading-group">
+                <h2>Student Green Tech Innovation &amp; Project Portal</h2>
+                <p class="section-subtitle">
+                    Register your CSE capstone or semester project proposal for the RGIPT Sustainable Energy Lab.
+                </p>
+            </div>
+
+            <div class="form-disclaimer-notice">
+                <p>
+                    <strong>Laboratory Demonstration Notice:</strong> This form demonstrates comprehensive HTML5 input controls, 
+                    client-side field validation, and responsive layout. Form submissions are verified client-side via JavaScript 
+                    and are not persisted to a remote database in this static demonstration prototype.
+                </p>
+            </div>
+
+            <form id="projectForm" class="styled-form" novalidate>
+                <div class="form-row">
+                    <!-- Text Input -->
+                    <div class="form-group col-half">
+                        <label for="studentName">
+                            Full Name <span class="required-star">*</span>
+                        </label>
+                        <input type="text" id="studentName" name="studentName" placeholder="e.g. Rahul Sharma" required>
+                        <span class="field-error" id="nameError"></span>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="form-group col-half">
+                        <label for="studentEmail">
+                            Institutional Email <span class="required-star">*</span>
+                        </label>
+                        <input type="email" id="studentEmail" name="studentEmail" placeholder="student@rgipt.ac.in" required>
+                        <span class="field-error" id="emailError"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <!-- Roll Number (Text) -->
+                    <div class="form-group col-half">
+                        <label for="rollNumber">
+                            Roll Number / Student ID <span class="required-star">*</span>
+                        </label>
+                        <input type="text" id="rollNumber" name="rollNumber" placeholder="e.g. 26CS1042" required>
+                        <span class="field-error" id="rollError"></span>
+                    </div>
+
+                    <!-- Number Input with min/max -->
+                    <div class="form-group col-half">
+                        <label for="studySemester">
+                            Current Semester (1 &ndash; 8) <span class="required-star">*</span>
+                        </label>
+                        <input type="number" id="studySemester" name="studySemester" min="1" max="8" value="1" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <!-- Dropdown / Select -->
+                    <div class="form-group col-half">
+                        <label for="engineeringBranch">
+                            Academic Department / Branch <span class="required-star">*</span>
+                        </label>
+                        <select id="engineeringBranch" name="engineeringBranch" required>
+                            <option value="">-- Choose Branch --</option>
+                            <option value="cse">Computer Science and Engineering</option>
+                            <option value="mnc">Mathematics and Computing</option>
+                            <option value="ece">Electronics Engineering</option>
+                            <option value="pe">Petroleum Engineering</option>
+                            <option value="che">Chemical Engineering</option>
+                        </select>
+                        <span class="field-error" id="branchError"></span>
+                    </div>
+
+                    <!-- Date Input -->
+                    <div class="form-group col-half">
+                        <label for="commenceDate">
+                            Proposed Project Start Date
+                        </label>
+                        <input type="date" id="commenceDate" name="commenceDate" value="2026-11-01">
+                    </div>
+                </div>
+
+                <!-- Radio Buttons: Research Focus Area -->
+                <fieldset class="form-fieldset">
+                    <legend>Primary Research Focus Track <span class="required-star">*</span></legend>
+                    <div class="radio-checkbox-group">
+                        <label class="inline-choice-label">
+                            <input type="radio" name="projectTrack" value="solar_iot" checked>
+                            Solar IoT Telemetry &amp; Grid Analytics
+                        </label>
+                        <label class="inline-choice-label">
+                            <input type="radio" name="projectTrack" value="green_software">
+                            Green Computing &amp; Low-Power Algorithms
+                        </label>
+                        <label class="inline-choice-label">
+                            <input type="radio" name="projectTrack" value="bess_storage">
+                            Battery Storage (BESS) &amp; Microgrid Control
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Checkboxes: Technical Proficiencies Known -->
+                <fieldset class="form-fieldset">
+                    <legend>Programming Languages &amp; Frameworks Known</legend>
+                    <div class="radio-checkbox-group">
+                        <label class="inline-choice-label">
+                            <input type="checkbox" name="skills" value="c_cpp"> C / C++
+                        </label>
+                        <label class="inline-choice-label">
+                            <input type="checkbox" name="skills" value="python" checked> Python
+                        </label>
+                        <label class="inline-choice-label">
+                            <input type="checkbox" name="skills" value="html_css_js" checked> HTML5 / CSS3 / JavaScript
+                        </label>
+                        <label class="inline-choice-label">
+                            <input type="checkbox" name="skills" value="embedded"> Arduino / ESP32 IoT
+                        </label>
+                        <label class="inline-choice-label">
+                            <input type="checkbox" name="skills" value="matlab"> MATLAB / Simulink
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Range Slider: Self-Assessed Coding Proficiency -->
+                <div class="form-group">
+                    <label for="codingSkillRange">
+                        Self-Assessed Coding Proficiency: <span id="skillScoreDisplay">7 / 10</span>
+                    </label>
+                    <input type="range" id="codingSkillRange" name="codingSkillRange" min="1" max="10" value="7">
+                </div>
+
+                <!-- Color Picker Input -->
+                <div class="form-group">
+                    <label for="teamBadgeColor">
+                        Select Project Badge Accent Color:
+                    </label>
+                    <input type="color" id="teamBadgeColor" name="teamBadgeColor" value="#10b981">
+                </div>
+
+                <!-- File Upload Input -->
+                <div class="form-group">
+                    <label for="projectAbstractFile">
+                        Upload Project Abstract or Synopsis (PDF / DOCX, Max 5MB):
+                    </label>
+                    <input type="file" id="projectAbstractFile" name="projectAbstractFile" accept=".pdf,.doc,.docx">
+                </div>
+
+                <!-- Textarea -->
+                <div class="form-group">
+                    <label for="projectAbstractText">
+                        Project Synopsis / Proposed Solution <span class="required-star">*</span>
+                    </label>
+                    <textarea id="projectAbstractText" name="projectAbstractText" rows="4" placeholder="Briefly describe your project hypothesis, technologies utilized, and expected energy efficiency outcome..." required></textarea>
+                    <span class="field-error" id="abstractError"></span>
+                </div>
+
+                <!-- Checkbox Agreement -->
+                <div class="form-group">
+                    <label class="inline-choice-label">
+                        <input type="checkbox" id="codeOfConduct" name="codeOfConduct" required>
+                        I certify that this proposal represents original academic work and adheres to RGIPT lab ethics.
+                    </label>
+                    <span class="field-error" id="conductError"></span>
+                </div>
+
+                <!-- Form Action Buttons -->
+                <div class="form-actions-row">
+                    <button type="submit" class="primary-btn">Submit Project Proposal</button>
+                    <button type="reset" class="secondary-btn" id="formResetBtn">Reset Form</button>
+                    <button type="button" class="auxiliary-btn" id="sampleDataBtn">Fill Sample Data</button>
+                </div>
+            </form>
+
+            <!-- Submission Confirmation Toast / Card (Dynamic via JS) -->
+            <div id="submissionSuccessBox" class="submission-card-toast" style="display: none;" role="alert">
+                <div class="toast-header">
+                    <span class="toast-icon">&#10004;</span>
+                    <h3>Proposal Successfully Submitted!</h3>
+                </div>
+                <p id="submissionSummaryText"></p>
+                <button type="button" class="secondary-btn" id="dismissToastBtn">Close Notification</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!--
+    ========================================================================
+    FOOTER
+    Semantic Tag: <footer>
+    Contains copyright info, department address, contact channels, and links.
+    ========================================================================
+    -->
+    <footer class="site-footer">
+        <div class="footer-container container">
+            <div class="footer-column brand-col">
+                <h3>EcoPulse RGIPT</h3>
+                <p>
+                    Building clean tech software and smart renewable solutions. 
+                    Created as a project-based learning initiative for the First-Year B.Tech Web Development Lab.
+                </p>
+                <p class="copyright-line">
+                    &copy; 2026 EcoPulse Initiative &bull; All Rights Reserved &reg;
+                </p>
+            </div>
+
+            <div class="footer-column links-col">
+                <h4>Quick Navigation</h4>
+                <ul class="footer-nav-list">
+                    <li><a href="#home">Home Overview</a></li>
+                    <li><a href="#technologies">Clean Tech Modules</a></li>
+                    <li><a href="#benchmarks">Benchmark Table</a></li>
+                    <li><a href="#calculator">Carbon Calculator</a></li>
+                    <li><a href="#register">Project Portal</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column contact-col">
+                <h4>Department Address</h4>
+                <address class="footer-address">
+                    Department of Computer Science &amp; Engineering<br>
+                    Rajiv Gandhi Institute of Petroleum Technology (RGIPT)<br>
+                    Mubarakpur, Mukhetia, Bahadurpur, Harbanshganj,<br>
+                    Jais, Amethi, Uttar Pradesh &ndash; 229304, India<br>
+                    Email: <a href="mailto:cse_weblab@rgipt.ac.in">cse_weblab@rgipt.ac.in</a><br>
+                    Helpline: <a href="tel:+915352704565">+91 535 270 4565</a>
+                </address>
+                <p class="tech-motto">
+                    HTML5 &bull; CSS3 &bull; JavaScript &bull; Green Energy
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+            <div class="container footer-bottom-inner">
+                <small>Web Development Lab Experiment 1 &bull; Understand, Customize, Publish</small>
+                <a href="#home" class="back-to-top" title="Scroll back to top of page">&uarr; Back to Top</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- External JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
